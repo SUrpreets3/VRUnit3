@@ -1,9 +1,58 @@
 let rnd = (l,u) => Math.random() * (u-l) + l
 let scene, camera, dart, blocks = [];
 
+let maze = [
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "------------------------------------------x",
+  "--------------------------------------xxxxx",
+  "xxxx----------------------------------x---x",
+  "---x--xxxxxxxx------------------------xx--x",
+  "---x---------x--xxxxxxx--x-------------x--x",
+  "--xxxxxxxxx--x-----------x----------------x",
+  "---x--x--x---x--x--xxxx--x------------xx--x",
+  "---------x-----x--------x----------x------x",
+  "--x--xx--xxxxx--xxxxxxx--xxxxxxxx--x--xx--x",
+  "--x--x-----------------------------x------x",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx--x",
+];
+
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
   camera = document.querySelector("a-camera");
+  for(let r = 0; r < maze.length; r++){
+    let row = maze[r];
+    let cols = row.split("");
+    for(let c = 0; c < cols.length; c++){
+      if(cols[c] == "x"){
+        new Block(c,1,r)
+      }
+      else if(cols[c] == "T"){
+        new Tree(c,1,r);
+      }else if(cols[c]=="o"){
+        new Rock(c,1,r)
+      }
+    }
+
+  }
 
   window.onclick = ()=>{
     dart = new Dart();
@@ -17,13 +66,11 @@ window.addEventListener("DOMContentLoaded",function() {
 })
 
 function loop(){
-  /* Challenge
-     Traverse the blocks and call the shrink function.  
-     If dart hits a block, set the blocks shot variable to true.
-     Note: Explore the Block class for an understanding of the 
-     above two tasks.
-  */
-
+  for(let block of blocks){
+    if(dart && distance(block.obj,dart.obj) < 1){
+      block.obj.setAttribute("opacity",0);
+    }
+  }
   if(dart){
     dart.fly();
   }
